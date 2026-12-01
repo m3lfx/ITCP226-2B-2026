@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ArtistController;
+use App\Http\Controllers\AlbumController;
 // Route::get('/', function () {
 //     return view('welcome');
 // });
@@ -14,3 +15,4 @@ Route::get('artists/edit/{id}', [ArtistController::class, 'edit']);
 Route::post('artists/update/{id}', [ArtistController::class, 'update']);
 
 Route::get('artists/delete/{id}', [ArtistController::class, 'delete']);
+Route::resource('albums', AlbumController::class);
