@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Album;
 use App\Models\Artist;
+use Illuminate\Support\Facades\DB;
 
 class AlbumController extends Controller
 {
@@ -13,8 +14,11 @@ class AlbumController extends Controller
      */
     public function index()
     {
-        $albums = Album::all();
+        // $albums = Album::all();
         // dd($artists);
+        $albums = DB::table('artists as ar')
+            ->join('albums as al', 'ar.id', '=', 'al.artist_id')
+            ->select('al.id', 'al.album_name', 'ar.artist_name as artist_name', 'al.genre', 'al.date_released')->get();
         return view('album.index', compact('albums'));
     }
 
@@ -24,6 +28,7 @@ class AlbumController extends Controller
     public function create()
     {
         $artists = Artist::all();
+        // dd($artists);
         return view('album.create', compact('artists'));
     }
 
@@ -54,7 +59,17 @@ class AlbumController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        // $artists = Artist::all();
+        // $album = Album::find($id);
+        // SELECT * FROM albums al inner join artists ar on ar.id = al.artist_id where al.id
+        $album = DB::table('artists as ar')
+            ->join('albums as al', 'ar.id', '=', 'al.artist_id')
+            ->where('al.id', $id)
+            ->select('al.id', 'al.album_name', 'ar.artist_name as artist_name', 'al.genre', 'al.date_released', 'al.artist_id')->first();
+        // dd($album->artist_id);
+        $artists = DB::table('artists')->where('id', '<>', $album->artist_id)->get();
+        // dd($albums);
+        return view('album.edit', compact('artists', 'album'));
     }
 
     /**
@@ -62,7 +77,15 @@ class AlbumController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        Album::where('id', $id)
+            ->update([
+                'album_name' => $request->title,
+                'genre' => $request->genre,
+                'date_released' => $request->date_released,
+                'artist_id' => $request->artist_id,
+            ]);
+
+        return redirect()->route('albums.index');
     }
 
     /**
@@ -70,6 +93,7 @@ class AlbumController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        Album::destroy($id);
+        return redirect()->route('albums.index');
     }
 }
