@@ -17,11 +17,12 @@ class SongController extends Controller
     {
         // $songs = Song::all();
         // dd($songs);
-        $songs = DB::table('songs')
-            ->join('albums', 'albums.id', '=', 'songs.album_id')
-            ->where('deleted_at', NULL)
-            ->select('songs.id', 'songs.title as song_name', 'songs.description', 'albums.album_name as album_title')
-            ->orderBy('songs.id', 'DESC')->get();
+        // $songs = DB::table('songs')
+        //     ->join('albums', 'albums.id', '=', 'songs.album_id')
+        //     ->where('deleted_at', NULL)
+        //     ->select('songs.id', 'songs.title as song_name', 'songs.description', 'albums.album_name as album_title')
+        //     ->orderBy('songs.id', 'DESC')->paginate(15);
+        $songs = Song::withTrashed()->paginate(10);
         // dd($songs);
         return view('song.index', compact('songs'));
     }
@@ -109,5 +110,11 @@ class SongController extends Controller
     {
         $song = Song::destroy($song);
         return redirect()->back();
+    }
+
+    public function restore(String $id)
+    {
+        $song = Song::withTrashed()->where('id', $id)->restore();
+        return redirect()->route('songs.index');
     }
 }

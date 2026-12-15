@@ -16,7 +16,7 @@
                 <th scope="col">song id</th>
                 <th scope="col">song name</th>
                 <th scope="col">description</th>
-                <th scope="col">album title</th>
+                {{-- <th scope="col">album title</th> --}}
                 <th>action</th>
             </tr>
         </thead>
@@ -26,9 +26,9 @@
                     <td>{{ $song->id }}</td>
                     <td>{{ $song->song_name }}</td>
                     <td>{{ $song->description }}</td>
-                    <td>{{ $song->album_title }}</td>
+                    {{-- <td>{{ $song->album_title }}</td> --}}
 
-                    <td><a href="{{ route('songs.edit', ['song' => $song->id]) }}"><i class="fas fa-edit"></i></a></td>
+                    {{-- <td><a href="{{ route('songs.edit', ['song' => $song->id]) }}"><i class="fas fa-edit"></i></a></td>
                     <td>
                         <form action="{{ route('songs.destroy', $song->id) }}" method="POST">
                             @method('DELETE')
@@ -36,9 +36,9 @@
 
                             <button><i class="fas fa-trash" style="color:red"></i></button>
                         </form>
-                    </td>
+                    </td> --}}
 
-                    {{-- @if ($song->deleted_at === null)
+                    @if ($song->deleted_at === null)
                         <td><a href="{{ route('songs.edit', $song->id) }}"><i class="fas fa-edit"></i></a>
                             <form action="{{ route('songs.destroy', $song->id) }}" method="POST">
                                 @method('DELETE')
@@ -53,12 +53,12 @@
                             <a href="{{ route('songs.restore', $song->id) }}"><i class="fa-solid fa-rotate-left"
                                     style="color:blue"></i></a>
                         </td>
-                    @endif --}}
+                    @endif
                 </tr>
             @endforeach
         </tbody>
 
     </table>
 
-    {{-- {{ $songs->links() }} --}}
+    {{ $songs->links() }}
 @endsection

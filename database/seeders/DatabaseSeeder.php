@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        $this->call([AlbumSeeder::class]);
+        // $this->call([AlbumSeeder::class]);
+        $this->call([SongSeeder::class]);
     }
 }

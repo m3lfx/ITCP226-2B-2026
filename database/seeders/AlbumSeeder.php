@@ -21,7 +21,7 @@ class AlbumSeeder extends Seeder
             $album->album_name = $faker->words(3, true);
             $album->genre = $faker->randomElement(['kpop', 'jazz', 'pinoy']);
             $album->date_released = $faker->date('Y-m-d');
-            $album->artist_id = $faker->randomElement([1, 3, 5]);
+            $album->artist_id = $faker->randomElement([1, 4, 5]);
             $album->save();
         }
     }
