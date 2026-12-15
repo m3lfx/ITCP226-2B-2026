@@ -15,7 +15,7 @@ class AlbumController extends Controller
     public function index()
     {
         $albums = Album::all();
-        dd($art);
+        // dd($art);
         $albums = DB::table('artists as ar')
             ->join('albums as al', 'ar.id', '=', 'al.artist_id')
             ->select('al.id', 'al.album_name', 'ar.artist_name as artist_name', 'al.genre', 'al.date_released')->get();
